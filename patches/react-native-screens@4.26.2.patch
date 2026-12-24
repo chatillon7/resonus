@@ -1,0 +1,18 @@
+diff --git a/src/components/helpers/DelayedFreeze.tsx b/src/components/helpers/DelayedFreeze.tsx
+index 443da6370b007596bcc56016f57283f36b01b3fa..8d095547b77174f74a88a4eb92efd938cff6cafa 100644
+--- a/src/components/helpers/DelayedFreeze.tsx
++++ b/src/components/helpers/DelayedFreeze.tsx
+@@ -21,6 +21,13 @@ function DelayedFreeze({ freeze, children }: FreezeWrapperProps) {
+     };
+   }, [freeze]);
+ 
++  // Drop the old flag at once. Left to the timeout, a tab focused and blurred
++  // again in one go kept it, froze without its grace render and wedged the
++  // screen (software-mansion/react-native-screens#4518).
++  if (!freeze && freezeState) {
++    setFreezeState(false);
++  }
++
+   return <Freeze freeze={freeze ? freezeState : false}>{children}</Freeze>;
+ }
+ 
