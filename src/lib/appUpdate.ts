@@ -24,8 +24,8 @@ const native = requireOptionalNativeModule<{
   install: (fileUri: string) => boolean;
 }>('ApkInstall');
 
-const RELEASES_API = 'https://api.github.com/repos/juananzzz/resonus/releases/latest';
-export const RELEASES_PAGE = 'https://github.com/juananzzz/resonus/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/chatillon7/resonus/releases/latest';
+export const RELEASES_PAGE = 'https://github.com/chatillon7/resonus/releases/latest';
 
 /**
  * Every six hours. It used to be a day, which sounds like plenty until you
@@ -132,7 +132,8 @@ async function fetchLatest(): Promise<Release | null> {
   // Never a build for PCs (x86), should one ever sit next to the phones' one.
   const apk = body.assets?.find((a) => a.name?.endsWith('.apk') && !/x86/i.test(a.name));
   return {
-    version: tag.replace(/^v/, ''),
+    // The fork tags its releases `esc-<version>`.
+    version: tag.replace(/^(esc-|v)/, ''),
     apkUrl: apk?.browser_download_url,
     size: apk?.size,
     pageUrl: body.html_url ?? RELEASES_PAGE,
