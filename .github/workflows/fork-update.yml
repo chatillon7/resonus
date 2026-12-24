@@ -154,7 +154,8 @@ jobs:
   ipa:
     needs: update
     if: needs.update.outputs.build == 'true'
-    runs-on: macos-latest
+    # Intel: the Apple Silicon pool often never hands this job a machine.
+    runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7
         with:
