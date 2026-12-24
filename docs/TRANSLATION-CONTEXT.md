@@ -5,8 +5,8 @@
      `src/i18n/context.jsonc`, and where a string shows up is read off the
      code, so both are fixed at the source and this page follows. -->
 
-Every string the app can show, under the screen it shows up on. 1159 of them.
-The second column is only filled in where the English is ambiguous on its own
+Every string the app can show, under the screen it shows up on. 1168 of them.
+The second column is only filled in where the English is ambiguous on its own.
 If one tripped you up and the column is empty, that is worth telling us, and
 the answer goes into `src/i18n/context.jsonc` where the next translator of the
 next language gets it too.
@@ -14,6 +14,13 @@ next language gets it too.
 See [TRANSLATING.md](../TRANSLATING.md) for how to translate. If you have the
 repo cloned, `pnpm i18n:scaffold <locale>` puts all of this next to the strings
 you are actually typing into, which is easier than reading it here.
+
+## +not found
+
+| String | What it is |
+| --- | --- |
+| `Go to Home` | Button on the page shown for a link that leads nowhere. Home is the app's first tab |
+| `This screen does not exist.` |  |
 
 ## Album
 
@@ -146,7 +153,6 @@ you are actually typing into, which is easier than reading it here.
 | `Radio updated` |  |
 | `Rate` | Verb: give it stars. Used for a song and for an artist. Not "bitrate" |
 | `Rating` | The stars given to the song. Not a bitrate, not a review |
-| `Recents` | Library section and its sort order: recently opened items |
 | `Refresh this radio` | Radio menu: changes the radio's songs for a new selection |
 | `Remote only` | Option in a Jam: this phone plays nothing, it adds songs and votes. Also said of whoever joined that way. Keep it short: it is a button |
 | `Remove from playlist` | Menu action: take this song out of the playlist it was opened from |
@@ -235,6 +241,7 @@ you are actually typing into, which is easier than reading it here.
 | `Singles` | Shelf heading: records built around one song |
 | `Soundtracks` | Shelf heading: the music of a film, a series, a play or a game |
 | `Spoken word` | Shelf heading: records of speech rather than music. Not a count, so no plural is needed if yours would be awkward |
+| `Stop download` |  |
 | `View image` | Artist screen: opens the artist photo full screen, since the header crops it |
 
 ## Artist › Discography
@@ -269,6 +276,7 @@ you are actually typing into, which is easier than reading it here.
 | `Export {songs}?` | The same title for a selection instead of a whole album. `{songs}` already reads as a count ("12 songs"), so it comes out like "Export 12 songs?" |
 | `No songs here yet` |  |
 | `Nothing to change` | Answer to favouriting a selection that already is one, or unfavouriting one that isn't |
+| `Stop download` |  |
 | `Try exploring another artist.` |  |
 
 ## Artist radio
@@ -346,7 +354,6 @@ you are actually typing into, which is easier than reading it here.
 | `Couldn't load playlists.` | Error on the screen, with a Retry button |
 | `Downloaded` | Badge on something whose files are on the phone |
 | `Explore` | The tab holding everything the server has: all albums, artists, songs, genres, stations and folders |
-| `Find a playlist` | The search box's placeholder on that screen |
 | `Music` | The name given to the server's folder when it does not have one of its own, browsing by folder |
 | `No playlists yet` | Empty state heading |
 | `Only downloaded` | What a screen reader says for the filter button that leaves only downloaded music. On or off |
@@ -381,6 +388,7 @@ you are actually typing into, which is easier than reading it here.
 | `No albums in this genre` | Empty state heading |
 | `No songs in this genre` | Empty state heading |
 | `Nothing to change` | Answer to favouriting a selection that already is one, or unfavouriting one that isn't |
+| `Stop download` |  |
 | `Try exploring another genre.` | Empty state subtitle on a genre screen |
 
 ## Genres
@@ -458,6 +466,7 @@ you are actually typing into, which is easier than reading it here.
 | `Couldn't read this feed` | Filed under a show whose feed would not load, so the reason is still there offline. One show, not the whole list |
 | `Couldn't refresh your library.` | Toast after a failed pull to refresh; the list on screen stays |
 | `Create your first playlist to get started.` | The line under an empty state |
+| `Downloads in progress` |  |
 | `Episode` | The kind word for one episode, singular, where a row says what it is |
 | `Favorite a show to keep it here.` | The line under the Library's Podcasts shelf: hearts are how a show is kept. 'Here' means this phone |
 | `Favorite albums to see them here.` | The line under an empty state, saying how to fill it |
@@ -501,6 +510,7 @@ you are actually typing into, which is easier than reading it here.
 | `No server? Play the music on your phone` |  |
 | `Only the music in the folder you choose.` | The line under `Choose a folder (recommended)` |
 | `Plain-text password authentication` |  |
+| `Remove profile` | Profile page button that deletes this saved profile and its downloads. |
 | `Remove profile?` | Dialog title: take a saved account off this phone |
 | `Saved profiles` | The accounts already signed in to, to pick one |
 | `Scan the whole phone` | The other way: look everywhere for audio files |
@@ -845,6 +855,15 @@ you are actually typing into, which is easier than reading it here.
 | `Your preferences will go back to their defaults. Your language stays.` | The line under that dialog |
 | `Your settings` | Heading over exporting and importing the app's settings to a file |
 
+## Settings › Active downloads
+
+| String | What it is |
+| --- | --- |
+| `Downloads in progress` |  |
+| `Nothing downloading` |  |
+| `Waiting for Wi-Fi` |  |
+| `What you download shows up here until it finishes.` |  |
+
 ## Settings › Cache
 
 | String | What it is |
@@ -883,6 +902,7 @@ you are actually typing into, which is easier than reading it here.
 
 | String | What it is |
 | --- | --- |
+| `All downloaded music will be removed from this device, for every profile, not only this one.` |  |
 | `All downloaded music will be removed from this device.` |  |
 | `Applies to new downloads only.` | The line under “Download quality”, explaining it |
 | `At “Original” quality nothing is converted.` |  |
@@ -904,6 +924,7 @@ you are actually typing into, which is easier than reading it here.
 | `Downloads` | In the storage bar: the room the downloaded songs take |
 | `Downloads & offline` |  |
 | `Downloads deleted` |  |
+| `Downloads in progress` |  |
 | `Fetch missing covers` | Downloads & offline: button that downloads again the album covers of downloaded music that are no longer on the phone |
 | `Free` | Free disk space in the storage bar (Other / Downloads / Free). Not "free of charge" |
 | `Hide unavailable songs` |  |
@@ -1499,7 +1520,7 @@ you are actually typing into, which is easier than reading it here.
 | `{n} episodes deleted` | Toast after clearing a show's downloads: how many files went |
 | `{n} episodes downloaded` | Toast after a show's download: how many episodes landed on the phone |
 | `{n} of {m} songs exported` | Toast when only some of them made it |
-| `{n} of {songs}` | Beside a playlist in the add to playlist sheet, when it holds only some of the songs being added. `{songs}` already reads as a count, so it is like "3 of 12 songs" |
+| `{n} of {songs}` | Beside a playlist in the add to playlist sheet, when it holds only some of the songs being added. `{songs}` already reads as a count, so it is like "3 of 12 songs". Also under an album or playlist being downloaded, how many are done, with the percentage after it |
 | `{n} removed from favorites` | Toast. `{n}` is a count of songs |
 | `{n} songs couldn't be downloaded` | Toast: some failed, the rest are there |
 | `{n} songs deleted` | Toast after deleting downloads. `{n}` is how many files went |
@@ -1564,6 +1585,7 @@ you are actually typing into, which is easier than reading it here.
 | `Export` | Get the downloaded file itself out of the app, as a file. Not the same as `Share`, which makes a link on the server |
 | `Exporting…` | The file is being copied out |
 | `Favorites` | The songs, albums and artists you starred |
+| `Find a playlist` | The search box's placeholder on that screen |
 | `Find in playlist` | Placeholder of the search box hidden above a tracklist, for finding a song within it |
 | `Hide password` |  |
 | `Hold to go back to {tab}` | The hint on holding the back arrow. `{tab}` is Home, Search or Library |
@@ -1603,6 +1625,7 @@ you are actually typing into, which is easier than reading it here.
 | `Rate {n} stars` | Read out by the screen reader for each star. `{n}` is which star it is |
 | `Recently added` | A sort order, and a section: newest first (in Favorites, last favorited first) |
 | `Recently played` | A sort order and a chip: by when they were last played |
+| `Recents` | Library section and its sort order: recently opened items |
 | `Refresh` | Ask the server for this playlist again, in case it changed elsewhere. Also the button under suggested tracks to regenerate them, and on a podcast show the action that reads its feed again from the publisher |
 | `Refresh ({when} ago)` | The podcast show's ⋯ sheet, the same action as `Refresh`, wearing the moment of the last feed read in parentheses. `{when}` arrives already coarse — `2 h`, `5 d`, `< 1 min` — so your language only has to put it in brackets and say the equivalent of `ago` the way it does: the words are the whole question, the number and its unit are already settled. The moment is when the show's episodes were written to the device, which is what tells the eye whether pressing is worth it at all. Languages whose word for that goes before the time can move `{when}` to the end. |
 | `Remove` | Take something out of a list. Deleting for good is `Delete` |
@@ -1649,6 +1672,7 @@ you are actually typing into, which is easier than reading it here.
 | `Unknown artist` | Fallback when the file and the server have no artist |
 | `View` | Title of the menu that chooses how a collection is drawn, and the label of the button that opens it. A noun: what you are looking at, not the verb |
 | `View cover` | The same as `View image`, for album and playlist artwork |
+| `Waiting for connection` |  |
 | `Web` |  |
 | `Website` | A show's ⋯ sheet: opens the publisher's own web page in the browser. Not the feed file |
 | `Wrong username or password` |  |
