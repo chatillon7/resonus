@@ -10,7 +10,7 @@
     "ios": {
       "bundleIdentifier": "com.juananzzz.resonus",
       "supportsTablet": true,
-      "icon": "./assets/images/resonus-ios.icon",
+      "icon": "./assets/images/icon-ios.png",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio",
@@ -25,7 +25,8 @@
       "package": "com.juananzzz.resonus",
       "versionCode": 70,
       "adaptiveIcon": {
-        "backgroundColor": "#1CD667",
+        "backgroundColor": "#9CC53F",
+        "backgroundImage": "./assets/images/android-icon-background.png",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
@@ -50,6 +51,7 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      "./plugins/withAppName",
       "./plugins/withReleaseSigning",
       "./plugins/withAbiVersionCode",
       "./plugins/withGradleMemory",
