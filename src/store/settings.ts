@@ -688,6 +688,7 @@ export interface BottomTab {
 const BOTTOM_TAB_KEYS: TabSegment[] = [
   'index',
   'search',
+  'web',
   'library',
   'explore',
   'options',
@@ -710,6 +711,7 @@ const BOTTOM_TAB_KEYS: TabSegment[] = [
 export const DEFAULT_BOTTOM_TABS: BottomTab[] = [
   { key: 'index', enabled: true },
   { key: 'search', enabled: true },
+  { key: 'web', enabled: true },
   { key: 'explore', enabled: true },
   { key: 'library', enabled: true },
   // Settings, for whoever goes there often enough to want it one tap away. Off:

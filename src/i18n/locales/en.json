@@ -1143,5 +1143,19 @@
   "Jams need a Navidrome server and a connection": "Jams need a Navidrome server and a connection",
   "There is no Jam with that code on this server": "There is no Jam with that code on this server",
   "Couldn't join the Jam": "Couldn't join the Jam",
-  "Couldn't hand over the Jam": "Couldn't hand over the Jam"
+  "Couldn't hand over the Jam": "Couldn't hand over the Jam",
+  "Web": "Web",
+  "Web search": "Web search",
+  "Search YouTube Music": "Search YouTube Music",
+  "Web search is not set up": "Web search is not set up",
+  "Enter the address and token of your ytm-api server.": "Enter the address and token of your ytm-api server.",
+  "What you add is downloaded to your server.": "What you add is downloaded to your server.",
+  "The token was rejected.": "The token was rejected.",
+  "Enter an https address.": "Enter an https address.",
+  "Server address": "Server address",
+  "Token": "Token",
+  "Adding…": "Adding…",
+  "Added": "Added",
+  "Already in list": "Already in list",
+  "Error": "Error"
 }

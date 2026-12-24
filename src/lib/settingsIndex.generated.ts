@@ -1497,6 +1497,14 @@ export const SETTINGS_INDEX: SettingEntry[] = [
     ]
   },
   {
+    "label": "Web search",
+    "screen": "web",
+    "root": "services",
+    "path": [
+      "Connected services"
+    ]
+  },
+  {
     "label": "Show on Discord",
     "screen": "services",
     "root": "services",
@@ -1550,6 +1558,24 @@ export const SETTINGS_INDEX: SettingEntry[] = [
     "root": "services",
     "path": [
       "Connected services"
+    ]
+  },
+  {
+    "label": "Server address",
+    "screen": "web",
+    "root": "services",
+    "path": [
+      "Connected services",
+      "Web search"
+    ]
+  },
+  {
+    "label": "Token",
+    "screen": "web",
+    "root": "services",
+    "path": [
+      "Connected services",
+      "Web search"
     ]
   }
 ];

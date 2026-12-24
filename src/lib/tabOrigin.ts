@@ -14,6 +14,7 @@
 export type TabSegment =
   | 'index'
   | 'search'
+  | 'web'
   | 'library'
   | 'explore'
   | 'options'
@@ -36,7 +37,8 @@ export type TabIcon =
   | 'musical-notes'
   | 'pricetags'
   | 'headset'
-  | 'radio';
+  | 'radio'
+  | 'sparkles';
 
 /**
  * Route of each tab, and the label to call it by (translated where used).
@@ -48,6 +50,8 @@ export type TabIcon =
 export const TABS: { segment: TabSegment; href: string; label: string; bar?: string; icon: TabIcon }[] = [
   { segment: 'index', href: '/', label: 'Home', bar: 'Home::tab', icon: 'home' },
   { segment: 'search', href: '/search', label: 'Search', icon: 'search' },
+  // YouTube Music, through ytm-api.
+  { segment: 'web', href: '/web', label: 'Web', icon: 'sparkles' },
   { segment: 'library', href: '/library', label: 'Your library', bar: 'Your library::tab', icon: 'library' },
   { segment: 'explore', href: '/explore', label: 'Explore', icon: 'albums' },
   // Settings as a tab, off by default. Not `/settings`: that is the screen the

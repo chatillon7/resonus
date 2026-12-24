@@ -1122,5 +1122,19 @@
   "Jams need a Navidrome server and a connection": "Jam için bir Navidrome sunucusu ve bağlantı gerekir",
   "There is no Jam with that code on this server": "Bu sunucuda bu koda sahip bir Jam yok",
   "Couldn't join the Jam": "Jam'e katılınamadı",
-  "Couldn't hand over the Jam": "Jam yönetimi devredilemedi"
+  "Couldn't hand over the Jam": "Jam yönetimi devredilemedi",
+  "Web": "Web",
+  "Web search": "Web araması",
+  "Search YouTube Music": "YouTube Music'te ara",
+  "Web search is not set up": "Web araması ayarlanmamış",
+  "Enter the address and token of your ytm-api server.": "ytm-api sunucunun adresini ve token'ını gir.",
+  "What you add is downloaded to your server.": "Eklediklerin sunucuna indirilir.",
+  "The token was rejected.": "Token reddedildi.",
+  "Enter an https address.": "https ile başlayan bir adres gir.",
+  "Server address": "Sunucu adresi",
+  "Token": "Token",
+  "Adding…": "Ekleniyor…",
+  "Added": "Eklendi",
+  "Already in list": "Zaten listede",
+  "Error": "Hata"
 }

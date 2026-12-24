@@ -5,7 +5,7 @@
      `src/i18n/context.jsonc`, and where a string shows up is read off the
      code, so both are fixed at the source and this page follows. -->
 
-Every string the app can show, under the screen it shows up on. 1145 of them.
+Every string the app can show, under the screen it shows up on. 1159 of them.
 The second column is only filled in where the English is ambiguous on its own
 If one tripped you up and the column is empty, that is worth telling us, and
 the answer goes into `src/i18n/context.jsonc` where the next translator of the
@@ -1387,8 +1387,19 @@ you are actually typing into, which is easier than reading it here.
 | `The song stays on your profile, marked as paused.` |  |
 | `Wait before showing` | How many seconds a song has to play before Discord shows it |
 | `Waiting for something to play.` | State of the Discord link: connected, and no song is playing yet |
+| `Web search` |  |
 | `What comes after “Listening to” on top of your profile card.` | The line under “Card title”, explaining it |
 | `When a song counts as played` | How much of a song has to be heard before it is scrobbled |
+
+## Settings › Web
+
+| String | What it is |
+| --- | --- |
+| `Enter an https address.` |  |
+| `Saved` | Short toast after a change to the account (name or email) was saved on the server |
+| `Server address` |  |
+| `Token` |  |
+| `Web search` |  |
 
 ## Share card
 
@@ -1411,6 +1422,23 @@ you are actually typing into, which is easier than reading it here.
 | `No favorite songs to play` |  |
 | `Nothing to continue` | Notice from the launcher shortcut `Continue listening`, when there is no saved queue |
 | `Shuffle favorites` | Shortcut on the app's launcher icon (long press). Short: launchers cut long labels |
+
+## Web
+
+| String | What it is |
+| --- | --- |
+| `Add` | Podcasts › the add sheet's confirm button: keeps a show on this phone. Not adding a song to a list |
+| `Added` |  |
+| `Adding…` |  |
+| `Already in list` |  |
+| `Couldn't reach the server. Check your connection.` | Error on Home when the server does not answer at all |
+| `Enter the address and token of your ytm-api server.` |  |
+| `Error` |  |
+| `Search YouTube Music` |  |
+| `The token was rejected.` |  |
+| `Web search` |  |
+| `Web search is not set up` |  |
+| `What you add is downloaded to your server.` |  |
 
 ## Wrapped
 
@@ -1621,6 +1649,7 @@ you are actually typing into, which is easier than reading it here.
 | `Unknown artist` | Fallback when the file and the server have no artist |
 | `View` | Title of the menu that chooses how a collection is drawn, and the label of the button that opens it. A noun: what you are looking at, not the verb |
 | `View cover` | The same as `View image`, for album and playlist artwork |
+| `Web` |  |
 | `Website` | A show's ⋯ sheet: opens the publisher's own web page in the browser. Not the feed file |
 | `Wrong username or password` |  |
 | `You lead the Jam now` | Notice: control of the Jam was given to the user |

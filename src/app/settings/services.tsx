@@ -85,6 +85,10 @@ export default function ServicesSettings() {
             onPress={() => router.push('/settings/scrobbling')}
           />
         </SettingsGroup>
+        <Text style={settingsStyles.sectionTitle}>Web</Text>
+        <SettingsGroup>
+          <SettingRow label={t('Web search')} chevron onPress={() => router.push('/settings/web')} />
+        </SettingsGroup>
         {discordPresenceSupported() ? (
           <Text style={settingsStyles.sectionTitle}>Discord</Text>
         ) : null}
