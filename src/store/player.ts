@@ -2174,6 +2174,7 @@ let endedOn: string | null = null;
 function replaceSource(p: AudioPlayer, source: AudioSource) {
   queuedNext = null;
   endedOn = null;
+  if (preloaded?.player === p) preloaded = null;
   p.replace(source);
 }
 
@@ -2651,6 +2652,40 @@ function handoffToNewSource(index: number, song: Song, sec: number) {
   });
 }
 
+/** How long before the fade the incoming track is loaded. */
+const PRELOAD_LEAD_SEC = 10;
+/** A preload older than this is loaded again: its address may no longer apply. */
+const PRELOAD_MAX_AGE_MS = 60_000;
+
+/** The track already sitting, paused, on the reserve player. */
+let preloaded: { player: AudioPlayer; songId: string; at: number } | null = null;
+
+function isPreloaded(p: AudioPlayer, song: Song): boolean {
+  return (
+    preloaded?.player === p &&
+    preloaded.songId === song.id &&
+    Date.now() - preloaded.at < PRELOAD_MAX_AGE_MS
+  );
+}
+
+/**
+ * Loads the incoming track on the reserve player before the fade begins. The
+ * fade runs on the clock from the moment it starts, so a track still loading by
+ * then leaves the outgoing one fading into silence.
+ */
+function preloadCrossfade(song: Song) {
+  const p = ensurePlayer(1 - activeIdx);
+  if (isPreloaded(p, song)) return;
+  try {
+    // Not `replaceSource`: the active player's queue and end markers stay.
+    p.volume = 0;
+    p.replace(sourceFor(song));
+    preloaded = { player: p, songId: song.id, at: Date.now() };
+  } catch {
+    preloaded = null; // the fade loads it itself
+  }
+}
+
 /** If it's time (setting active and ≤ N seconds left), starts the crossfade. */
 function maybeStartCrossfade(status: AudioStatus) {
   const fadeSec = useSettings.getState().crossfadeSec;
@@ -2673,11 +2708,15 @@ function maybeStartCrossfade(status: AudioStatus) {
   // third of it left to play.
   const remaining =
     (duration - (streamOffsetSec + (status.currentTime ?? 0))) / speedFor(current);
-  if (remaining <= 0 || remaining > fadeSec) return;
+  if (remaining <= 0 || remaining > fadeSec + PRELOAD_LEAD_SEC) return;
   const ni = nextIndex(false);
   if (ni == null) return;
   const next = st.queue[ni];
   if (!next || next.url) return;
+  if (remaining > fadeSec) {
+    preloadCrossfade(next);
+    return;
+  }
   startCrossfade(ni, Math.min(fadeSec, remaining));
 }
 
@@ -2689,7 +2728,8 @@ function startCrossfade(index: number, fadeSec: number) {
   const out = activePlayer();
   const p = ensurePlayer(1 - activeIdx);
   try {
-    replaceSource(p, sourceFor(song));
+    if (!isPreloaded(p, song)) replaceSource(p, sourceFor(song));
+    preloaded = null;
     p.loop = false;
     p.volume = 0;
     applySpeed(p, song);
