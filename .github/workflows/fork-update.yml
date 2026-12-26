@@ -228,6 +228,8 @@ jobs:
       - name: Publish the release
         run: |
           gh api "repos/$UPSTREAM/releases/tags/${{ needs.update.outputs.upstream }}" --jq .body > notes.md
+          # In backticks a name neither notifies nor lists as a contributor.
+          sed -i -E 's/(^|[^A-Za-z0-9_.`/])@([A-Za-z0-9][A-Za-z0-9-]*)/\1`@\2`/g' notes.md
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/* --clobber
           else
