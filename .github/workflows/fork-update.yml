@@ -173,6 +173,8 @@ jobs:
           [ -n "$PICK" ] && sudo xcode-select -s "$PICK"
           xcodebuild -version
       - run: pnpm install --frozen-lockfile
+      - name: Fix the lock screen cover
+        run: python3 scripts/fork/patch_ios_artwork.py
       - run: pnpm expo prebuild --platform ios --clean --no-install
       - run: cd ios && pod install
       - name: Build unsigned archive
