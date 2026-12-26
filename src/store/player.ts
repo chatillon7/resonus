@@ -2731,8 +2731,9 @@ function startCrossfade(index: number, fadeSec: number) {
   const outgoingSong = st.queue[st.index];
   const out = activePlayer();
   const p = ensurePlayer(1 - activeIdx);
+  const ready = isPreloaded(p, song);
   try {
-    if (!isPreloaded(p, song)) replaceSource(p, sourceFor(song));
+    if (!ready) replaceSource(p, sourceFor(song));
     preloaded = null;
     p.loop = false;
     p.volume = 0;
@@ -2760,6 +2761,51 @@ function startCrossfade(index: number, fadeSec: number) {
   // Each end of the fade points to the effective volume of ITS song
   // (ReplayGain per track); the user volume is read live on each tick.
   runFade(p, fadeSec, gainFactor(outgoingSong), gainFactor(song));
+  watchCrossfade(p, index, song, ready);
+}
+
+/** When, after the fade starts, a track that has not moved is acted on. */
+const STUCK_PLAY_MS = 1500;
+const STUCK_RELOAD_MS = 3000;
+
+/**
+ * The incoming track can stay at 0:00 while the app shows it playing, which is
+ * silence once the outgoing one has faded. Asks it to play again, and if that
+ * does nothing loads it the ordinary way, as choosing it by hand would.
+ */
+function watchCrossfade(p: AudioPlayer, index: number, song: Song, preloadedInTime: boolean) {
+  const stuck = () => {
+    const st = usePlayerStore.getState();
+    return (
+      activePlayer() === p &&
+      st.index === index &&
+      st.queue[index]?.id === song.id &&
+      st.isPlaying &&
+      (p.currentTime ?? 0) < 0.2
+    );
+  };
+  const report = (step: string) => {
+    const state = p.currentStatus;
+    note(
+      `crossfade stuck, ${step}: preloaded ${preloadedInTime}, loaded ${state.isLoaded}, ` +
+        `buffering ${state.isBuffering}, ${state.timeControlStatus} ${state.reasonForWaitingToPlay}`,
+    );
+  };
+  setTimeout(() => {
+    if (!stuck()) return;
+    report('play again');
+    try {
+      p.play();
+    } catch {
+      // the reload below still runs
+    }
+  }, STUCK_PLAY_MS);
+  setTimeout(() => {
+    if (!stuck()) return;
+    report('reload');
+    cutCrossfade();
+    hardReload(index, 0, true);
+  }, STUCK_RELOAD_MS);
 }
 
 /**
