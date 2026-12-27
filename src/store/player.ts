@@ -306,7 +306,7 @@ function ensurePlayer(idx: number): AudioPlayer {
 }
 
 /** Configures audio mode (exclusive focus) only once. */
-async function ensureAudioMode() {
+export async function ensureAudioMode() {
   if (audioModeReady) return;
   audioModeReady = true;
   try {

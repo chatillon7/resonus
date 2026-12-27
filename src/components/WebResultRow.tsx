@@ -2,9 +2,10 @@
  * A YouTube Music result: drawn like `TrackRow`, which cannot be used here
  * because it expects a song of the server's (menu, queue, favorites, downloads).
  */
-import { ActivityIndicator, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Cover } from '@/components/Cover';
+import { PreviewButton } from '@/components/PreviewButton';
 import { useT } from '@/i18n';
 import type { YtmSong } from '@/lib/ytm';
 import type { AddState } from '@/store/ytm';
@@ -16,10 +17,16 @@ export function WebResultRow({
   song,
   state,
   onAdd,
+  preview,
+  progress,
+  onPreview,
 }: {
   song: YtmSong;
   state: AddState | undefined;
   onAdd: () => void;
+  preview: 'loading' | 'playing' | 'paused' | undefined;
+  progress: number;
+  onPreview: () => void;
 }) {
   useTheme();
   const t = useT();
@@ -40,14 +47,28 @@ export function WebResultRow({
           : t('Add');
 
   return (
-    <View
+    <Pressable
+      accessible={false}
+      onPress={onPreview}
       style={[
         styles.row,
         density === 'compact' && styles.rowCompact,
         density === 'spacious' && styles.rowSpacious,
       ]}
     >
-      {showArtwork ? <Cover uri={song.thumbnail ?? undefined} size={art} /> : null}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`${preview === 'playing' ? t('Pause') : t('Play')}: ${song.title}`}
+        onPress={onPreview}
+        style={[styles.art, { width: art, height: art }]}
+      >
+        {showArtwork ? (
+          <View style={StyleSheet.absoluteFill}>
+            <Cover uri={song.thumbnail ?? undefined} size={art} />
+          </View>
+        ) : null}
+        <PreviewButton status={preview} progress={progress} />
+      </Pressable>
       <View style={styles.info}>
         <Text style={styles.title} numberOfLines={1}>
           {song.title}
@@ -72,7 +93,7 @@ export function WebResultRow({
           <Text style={[styles.buttonText, open && styles.buttonTextOpen]}>{label}</Text>
         )}
       </Pressable>
-    </View>
+    </Pressable>
   );
 }
 
@@ -85,6 +106,7 @@ const styles = themed((colors) => ({
   },
   rowCompact: { paddingVertical: spacing.xs },
   rowSpacious: { paddingVertical: spacing.md },
+  art: { alignItems: 'center', justifyContent: 'center' },
   info: { flex: 1 },
   title: { color: colors.text, fontSize: fontSize.md },
   artist: { color: colors.textSecondary, fontSize: fontSize.xs, marginTop: 2 },

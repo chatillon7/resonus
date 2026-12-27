@@ -72,6 +72,19 @@ export async function searchYtm(config: YtmConfig, query: string): Promise<YtmSo
   return body.results ?? [];
 }
 
+/** A short clip of the song, as audio; asked for with the same token. */
+export function previewUrl(config: YtmConfig, videoId: string): string {
+  return `${config.url}/preview?videoId=${encodeURIComponent(videoId)}`;
+}
+
+/**
+ * The song on YouTube Music itself: where a preview that the server cannot make
+ * is heard instead. The official APIs hand out no audio to clip.
+ */
+export function watchUrl(videoId: string): string {
+  return `https://music.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+}
+
 export async function addYtm(config: YtmConfig, videoId: string): Promise<'added' | 'exists'> {
   const body = await request<{ status?: string }>(config, '/add', {
     method: 'POST',

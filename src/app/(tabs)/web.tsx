@@ -2,7 +2,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useNavigation, useRouter } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, TextInput, View } from 'react-native';
+import { ActivityIndicator, Linking, TextInput, View } from 'react-native';
 import { ScrollView } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -15,8 +15,9 @@ import { useScreenBottomPadding } from '@/hooks/useScreenBottomPadding';
 import { centredPadding, useScreenSize } from '@/hooks/useScreenSize';
 import { useT } from '@/i18n';
 import { onTabReselect } from '@/lib/tabOrigin';
-import { searchYtm, YtmError } from '@/lib/ytm';
+import { searchYtm, watchUrl, YtmError } from '@/lib/ytm';
 import { useSettings } from '@/store/settings';
+import { usePreview } from '@/store/preview';
 import { useToast } from '@/store/toast';
 import { useYtm } from '@/store/ytm';
 import { colors, spacing, themed, useTheme } from '@/theme';
@@ -48,6 +49,11 @@ export default function WebScreen() {
     retry: false,
   });
 
+  const preview = usePreview();
+  const stopPreview = preview.stop;
+  // A new search takes the playing row off the screen.
+  useEffect(() => stopPreview(), [debounced, stopPreview]);
+
   // Pressing the tab you are on raises the keyboard, like Search.
   const navigation = useNavigation<{
     addListener: (event: 'tabPress' | 'blur', callback: () => void) => () => void;
@@ -60,7 +66,10 @@ export default function WebScreen() {
     };
     const stopTabPress = navigation.addListener('tabPress', focusBox);
     const stopReselect = onTabReselect('web', focusBox);
-    const stopBlur = navigation.addListener('blur', () => inputRef.current?.blur());
+    const stopBlur = navigation.addListener('blur', () => {
+      inputRef.current?.blur();
+      usePreview.getState().stop();
+    });
     return () => {
       stopTabPress();
       stopReselect();
@@ -124,6 +133,18 @@ export default function WebScreen() {
               key={song.videoId}
               song={song}
               state={added[song.videoId]}
+              preview={preview.videoId === song.videoId ? preview.status : undefined}
+              progress={preview.videoId === song.videoId ? preview.progress : 0}
+              onPreview={() =>
+                void preview.toggle({ url, token }, song.videoId).catch((e) => {
+                  toast(errorText(e));
+                  // The server answered but could not cut a clip, which is what
+                  // a change on YouTube's side looks like.
+                  if (e instanceof YtmError && e.kind === 'server') {
+                    void Linking.openURL(watchUrl(song.videoId)).catch(() => {});
+                  }
+                })
+              }
               onAdd={() => void add(song.videoId).catch((e) => toast(errorText(e)))}
             />
           ))
